@@ -82,7 +82,7 @@ export function SkincareSpotlightSection({ products = [] }) {
               <img
                 src={activeProduct.images[0]}
                 alt={activeProduct.name}
-                className="h-full w-full rounded-lg object-cover"
+                className="h-full w-full rounded-lg object-contain p-1"
               />
             </div>
 
@@ -123,7 +123,7 @@ export function SkincareSpotlightSection({ products = [] }) {
                 <img
                   src={activeProduct.images[0]}
                   alt={activeProduct.name}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain p-3"
                 />
               </div>
             </Link>
@@ -139,7 +139,7 @@ export function SkincareSpotlightSection({ products = [] }) {
                   <img
                     src={companionProduct.images[0]}
                     alt={companionProduct.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain p-2"
                   />
                 </div>
               </Link>

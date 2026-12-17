@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LuArrowDownRight,
@@ -115,6 +115,15 @@ export function HomePage() {
   const [activeGalleryCategory, setActiveGalleryCategory] = useState(
     CATEGORIES[0]?.name ?? "Healthcare"
   );
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  // Rotate the hero backdrop through the three featured products every 3s.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_PRODUCT_SLUGS.length);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const featuredShowcaseProducts = FEATURED_SHOWCASE_SLUGS.map((slug) =>
     PRODUCTS.find((p) => p.slug === slug)
@@ -136,41 +145,49 @@ export function HomePage() {
       <section
         id="hero-spotlight"
         aria-label="Univoc Pharma Hero Showcase"
-        className="relative isolate flex min-h-[600px] lg:h-[100dvh] lg:min-h-[540px] flex-col justify-between overflow-hidden border-b border-[#CFE2F5] bg-[#0A2148] pt-32 sm:pt-28 lg:pt-20 pb-5 sm:pb-6"
+        className="relative isolate flex min-h-[600px] lg:h-[100dvh] lg:min-h-[540px] flex-col justify-between overflow-hidden border-b border-[#CFE2F5] bg-[#EAF3FA] pt-32 sm:pt-28 lg:pt-20 pb-5 sm:pb-6"
       >
-        {/* Continuously moving studio backdrop + ocean-blue caustic glows */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <img
-            src="/images/banners/univoc-hero-bg.jpg"
-            alt=""
-            className="animate-hero-kenburns h-full w-full object-cover object-[70%_center] brightness-[1.12]"
-          />
+        {/* Bright backdrop that rotates through the three hero products every 3s */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[#EAF3FA]"
+        >
+          {heroProducts.map((product, idx) => (
+            <img
+              key={product.id}
+              src={product.images[0]}
+              alt=""
+              className={`absolute inset-0 h-full w-full object-cover object-[center_42%] blur-[3px] transition-opacity duration-[1200ms] ease-in-out ${
+                idx === heroSlide ? "animate-hero-kenburns opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
 
-          {/* Brand deep-navy to ocean-blue atmospheric scrim */}
-          <div className="absolute inset-0 bg-[linear-gradient(96deg,rgba(9,34,74,0.86)_0%,rgba(16,52,105,0.66)_38%,rgba(28,84,160,0.22)_72%,rgba(8,124,197,0.08)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#081E42]/80 via-transparent to-[#081E42]/30" />
+          {/* Airy ice-white veil keeps the hero light while preserving text contrast */}
+          <div className="absolute inset-0 bg-[linear-gradient(96deg,rgba(248,252,255,0.95)_0%,rgba(241,249,255,0.88)_34%,rgba(234,243,250,0.58)_68%,rgba(234,243,250,0.24)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#DCECF9]/70 via-white/10 to-white/25" />
 
           {/* Slow drifting light blooms */}
-          <div className="animate-hero-aurora absolute -left-20 top-1/4 h-[24rem] w-[24rem] rounded-full bg-[#2B9BE0]/30 blur-3xl" />
-          <div className="animate-hero-aurora absolute right-[6%] top-[10%] h-[22rem] w-[22rem] rounded-full bg-[#93D5FF]/25 blur-3xl [animation-delay:-6s]" />
+          <div className="animate-hero-aurora absolute -left-24 top-1/4 h-[26rem] w-[26rem] rounded-full bg-white/70 blur-3xl" />
+          <div className="animate-hero-aurora absolute right-[4%] top-[8%] h-[24rem] w-[24rem] rounded-full bg-[#93D5FF]/40 blur-3xl [animation-delay:-6s]" />
         </div>
 
         {/* Center Hero Grid */}
         <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="max-w-3xl">
             {/* Left: Hybrid Sans + Italic Serif Headline, Copy & Twin Pill CTAs */}
-            <div className="lg:col-span-7">
-              <h1 className="text-[34px] font-extrabold leading-[1.03] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[clamp(2.75rem,4.3vw,3.85rem)]">
+            <div>
+              <h1 className="text-[34px] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#0F2C5C] sm:text-[48px] lg:text-[clamp(2.75rem,4.3vw,3.85rem)]">
                 Thoughtful Pharma
                 <span className="block">
                   for Everyday{" "}
-                  <span className="font-editorial font-medium italic tracking-[-0.015em] text-[#93D5FF]">
+                  <span className="font-editorial font-medium italic tracking-[-0.015em] text-[#087CC5]">
                     Care
                   </span>
                 </span>
               </h1>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#2F5178] sm:text-base">
                 Everyday healthcare, herbal tonics, skin care, personal care,
                 and hair nourishment crafted with clean presentation and clear
                 usage details.
@@ -188,41 +205,10 @@ export function HomePage() {
                 </Link>
                 <a
                   href="#our-gallery"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#123F91] shadow-[0_16px_38px_-18px_rgba(5,19,43,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EAF3FA] sm:px-7 sm:text-sm"
+                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-semibold text-[#123F91] ring-1 ring-[#B9D6EE] shadow-[0_16px_38px_-20px_rgba(5,19,43,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EAF3FA] sm:px-7 sm:text-sm"
                 >
                   Browse Categories
                 </a>
-              </div>
-            </div>
-
-            {/* Right: Clean Floating Univoc Product Trio */}
-            <div className="lg:col-span-5">
-              <div className="grid grid-cols-3 items-end gap-2.5 sm:gap-4">
-                {heroProducts.map((product, idx) => {
-                  const floatClass =
-                    idx === 0
-                      ? "animate-float-left"
-                      : idx === 1
-                      ? "animate-float-focal -translate-y-2 sm:-translate-y-4"
-                      : "animate-float-right";
-
-                  return (
-                    <Link
-                      key={product.id}
-                      to={`/products/${product.slug}`}
-                      aria-label={product.name}
-                      className={`group block overflow-hidden rounded-2xl border border-white/25 bg-[#0D2144]/35 p-1.5 backdrop-blur-md shadow-[0_22px_45px_-16px_rgba(4,12,28,0.65)] transition-colors hover:border-white/55 hover:bg-white/20 ${floatClass}`}
-                    >
-                      <div className="aspect-[3/4] overflow-hidden rounded-xl bg-white">
-                        <img
-                          src={product.images[0]}
-                          alt={product.name}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                    </Link>
-                  );
-                })}
               </div>
             </div>
           </div>
@@ -230,29 +216,29 @@ export function HomePage() {
 
         {/* Full-Width Bottom Hairline Rule & Metadata Strip (immediately visible on load) */}
         <div id="hero-bottom-bar" className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 border-t border-white/20 pt-3 text-[11px] font-medium text-white/85 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-xs lg:pr-56 2xl:pr-0">
+          <div className="flex flex-col gap-2 border-t border-[#123F91]/15 pt-3 text-[11px] font-medium text-[#27496D] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-xs lg:pr-56 2xl:pr-0">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
               <span className="inline-flex items-center gap-1.5">
-                <LuTruck className="h-3.5 w-3.5 text-[#93D5FF]" />
+                <LuTruck className="h-3.5 w-3.5 text-[#087CC5]" />
                 Free shipping over ₹499
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <LuShieldCheck className="h-3.5 w-3.5 text-[#93D5FF]" />
+                <LuShieldCheck className="h-3.5 w-3.5 text-[#087CC5]" />
                 Clear-label care
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <span className="inline-flex items-center gap-1.5">
-                <LuMapPin className="h-3.5 w-3.5 text-[#93D5FF]" />
+                <LuMapPin className="h-3.5 w-3.5 text-[#087CC5]" />
                 Univoc Pharma · India
               </span>
               <span
                 aria-hidden="true"
-                className="hidden h-3.5 w-px bg-white/25 sm:inline-block"
+                className="hidden h-3.5 w-px bg-[#123F91]/20 sm:inline-block"
               />
               <span className="inline-flex items-center gap-1.5">
-                <LuLeaf className="h-3.5 w-3.5 text-[#93D5FF]" />
+                <LuLeaf className="h-3.5 w-3.5 text-[#087CC5]" />
                 Healthcare, Skin, Hair, Personal Care &amp; Wellness
               </span>
             </div>
@@ -276,7 +262,7 @@ export function HomePage() {
                   <img
                     src="/images/products/gel-moisturizer-jar.jpg"
                     alt="Univoc Pharma Brightening Gel Moisturizer jar"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    className="aspect-[4/5] w-full bg-white object-contain p-4 transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </Link>
               </div>
@@ -321,9 +307,14 @@ export function HomePage() {
               Shop <span className="text-[#087CC5]">Bestsellers</span>
             </h2>
 
-            <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="products-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-auto sm:grid sm:max-w-3xl sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
               {featuredShowcaseProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <div
+                  key={product.id}
+                  className="w-[232px] shrink-0 snap-start sm:w-auto"
+                >
+                  <ProductCard product={product} />
+                </div>
               ))}
             </div>
 
@@ -406,7 +397,7 @@ export function HomePage() {
                       </div>
 
                       <div
-                        className={`shrink-0 overflow-hidden bg-[#EAF3FA] transition-all duration-300 ease-out ${
+                        className={`shrink-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white transition-all duration-300 ease-out ${
                           isExpanded
                             ? "h-24 w-36 sm:h-32 sm:w-52 shadow-sm"
                             : "h-14 w-24 sm:h-16 sm:w-32"
@@ -415,9 +406,7 @@ export function HomePage() {
                         <img
                           src={thumbImage}
                           alt={category.name}
-                          className={`h-full w-full object-cover transition-transform duration-500 ${
-                            isExpanded ? "scale-105" : "scale-100"
-                          }`}
+                          className="h-full w-full object-contain p-1.5"
                         />
                       </div>
                     </div>
@@ -451,7 +440,7 @@ export function HomePage() {
                   <img
                     src={spotlightProduct.images[0]}
                     alt={spotlightProduct.name}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    className="aspect-[4/3] w-full bg-white object-contain p-4 transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </Link>
               </div>

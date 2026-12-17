@@ -106,17 +106,11 @@ function ProductDetailInner({ product, relatedProducts }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Gallery */}
           <div className="lg:col-span-6 space-y-4">
-            <div
-              className={`relative aspect-square w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F6FAFE] ${
-                product.isSamplePrototype ? "p-6 sm:p-10" : ""
-              }`}
-            >
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F6FAFE] p-3 sm:p-6">
               <img
                 src={product.images[selectedImageIdx] ?? product.images[0]}
                 alt={`${product.name} view ${selectedImageIdx + 1}`}
-                className={`h-full w-full ${
-                  product.isSamplePrototype ? "object-contain" : "object-cover"
-                }`}
+                className="h-full w-full object-contain"
               />
               {discount > 0 && (
                 <span className="absolute top-4 left-4 rounded-md bg-[#123F91] px-2.5 py-1 text-xs font-semibold text-white">

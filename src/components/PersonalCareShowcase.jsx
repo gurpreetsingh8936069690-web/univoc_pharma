@@ -93,7 +93,7 @@ export function PersonalCareShowcase({ products = [] }) {
                     <img
                       src={activeProduct.images[0]}
                       alt={activeProduct.name}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#172B4D]/30 via-transparent to-white/10" />
                   </div>

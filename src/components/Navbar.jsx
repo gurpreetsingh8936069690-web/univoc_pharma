@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
+  ArrowRight,
   ArrowUpRight,
   ChevronRight,
   Heart,
@@ -406,15 +407,15 @@ export function Navbar() {
             aria-label="Search products on mobile"
             className={
               isHomeHeroOverlay
-                ? "w-full rounded-full border border-white/25 bg-[#0D2144]/45 py-1.5 pl-9 pr-14 text-sm text-white backdrop-blur-md focus:border-white/55 focus:bg-[#0D2144]/65 focus:outline-none"
-                : "w-full rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] py-2 pl-9 pr-16 text-sm text-[#172B4D] focus:border-[#087CC5] focus:bg-white focus:outline-none"
+                ? "w-full rounded-full border border-white/25 bg-[#0D2144]/45 py-1.5 pl-9 pr-11 text-sm text-white backdrop-blur-md focus:border-white/55 focus:bg-[#0D2144]/65 focus:outline-none"
+                : "w-full rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] py-2 pl-9 pr-11 text-sm text-[#172B4D] focus:border-[#087CC5] focus:bg-white focus:outline-none"
             }
           />
 
           {searchQuery.length === 0 && (
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 left-9 right-16 flex items-center overflow-hidden text-sm ${
+              className={`pointer-events-none absolute inset-y-0 left-9 right-11 flex items-center overflow-hidden text-sm ${
                 isHomeHeroOverlay ? "text-white/75" : "text-[#64748B]"
               }`}
             >
@@ -432,13 +433,14 @@ export function Navbar() {
 
           <button
             type="submit"
-            className={`absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-semibold text-white ${
+            aria-label="Search products"
+            className={`absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white transition-colors cursor-pointer ${
               isHomeHeroOverlay
-                ? "rounded-full bg-[#087CC5]"
-                : "rounded-md bg-[#123F91]"
+                ? "bg-[#087CC5] hover:bg-[#1294E0]"
+                : "bg-[#123F91] hover:bg-[#087CC5]"
             }`}
           >
-            Go
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </form>
       </div>

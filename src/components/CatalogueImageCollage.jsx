@@ -36,7 +36,7 @@ function CollageTile({ src, alt, featured = false }) {
         src={src}
         alt={alt}
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+        className="h-full w-full bg-white object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:p-3"
       />
       {/* Subtle brand-blue glaze on hover */}
       <div
