@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #172b4d;
+  --brand-primary: #123f91;
+  --brand-secondary: #087cc5;
+  --brand-light: #eaf3fa;
+  --brand-muted: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #172b4d;
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes floatInPlaceLeft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatInPlaceRight {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes floatFocalProduct {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.01);
+  }
+}
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes placeholderSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heroSwapIn {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.04) translate3d(0px, 0px, 0px);
+  }
+  100% {
+    transform: scale(1.16) translate3d(-1.6%, -1.2%, 0px);
+  }
+}
+
+@keyframes heroAuroraDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(4%, -4%, 0px) scale(1.14);
+    opacity: 0.82;
+  }
+}
+
+@keyframes heroRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-float-left {
+  animation: floatInPlaceLeft 5.6s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatInPlaceRight 6.2s ease-in-out infinite;
+}
+
+.animate-float-focal {
+  animation: floatFocalProduct 6.8s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 42s linear infinite;
+}
+
+.animate-placeholder-word {
+  animation: placeholderSlideUp 2.4s ease-in-out;
+}
+
+.animate-hero-swap {
+  animation: heroSwapIn 0.4s ease-out;
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-hero-aurora {
+  animation: heroAuroraDrift 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-rise-1,
+.animate-hero-rise-2,
+.animate-hero-rise-3,
+.animate-hero-rise-4 {
+  opacity: 0;
+  animation: heroRiseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-rise-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-hero-rise-2 {
+  animation-delay: 0.28s;
+}
+
+.animate-hero-rise-3 {
+  animation-delay: 0.48s;
+}
+
+.animate-hero-rise-4 {
+  animation-delay: 0.68s;
+}
+
+@keyframes hairMotionCamera {
+  0% {
+    transform: scale(1) translate3d(0px, 0px, 0px);
+  }
+  100% {
+    transform: scale(1.028) translate3d(-6px, 0px, 0px);
+  }
+}
+
+@keyframes hairSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  52% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes editorialLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shampooTickerLoop {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hair-camera {
+  animation: hairMotionCamera 8s ease-in-out infinite alternate;
+}
+
+.animate-hair-sheen {
+  animation: hairSheenSweep 5.5s ease-in-out infinite;
+}
+
+.animate-editorial-line-1 {
+  opacity: 0;
+  animation: editorialLineReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.animate-editorial-line-2 {
+  opacity: 0;
+  animation: editorialLineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+}
+
+.animate-editorial-line-3 {
+  opacity: 0;
+  animation: editorialLineReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+}
+
+.animate-shampoo-ticker {
+  display: flex;
+  width: max-content;
+  animation: shampooTickerLoop 22s linear infinite;
+}
+
+@keyframes testimonialMarqueeLoop {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-product-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 58%,
+    transparent 79%
+  );
+  mask-image: radial-gradient(ellipse at center, black 58%, transparent 79%);
+}
+
+.testimonial-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4%,
+    black 96%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4%,
+    black 96%,
+    transparent
+  );
+}
+
+.animate-testimonial-marquee {
+  animation: testimonialMarqueeLoop 28s linear infinite;
+}
+
+.testimonial-marquee:hover .animate-testimonial-marquee {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.products-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #bae0f7 transparent;
+}
+
+.products-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.products-scrollbar::-webkit-scrollbar-track {
+  background: #eaf3fa;
+  border-radius: 999px;
+}
+
+.products-scrollbar::-webkit-scrollbar-thumb {
+  background: #bae0f7;
+  border-radius: 999px;
+}
+
+.products-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #087cc5;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+@keyframes sealSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-seal-spin {
+  animation: sealSpinSlow 20s linear infinite;
+}
+
+@keyframes personalCareFloat {
+  0%,
+  100% {
+    transform: translateY(-7px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(1.5deg);
+  }
+}
+
+@keyframes personalCareSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  55% {
+    transform: translateX(340%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(340%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes personalCareBgPan {
+  0%,
+  100% {
+    transform: scale(1.05) translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-12px, -6px, 0px);
+  }
+}
+
+@keyframes personalCareWordDrift {
+  0%,
+  100% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+.animate-pc-float {
+  animation: personalCareFloat 5.8s ease-in-out infinite;
+}
+
+.animate-pc-sheen {
+  animation: personalCareSheen 5.5s ease-in-out infinite;
+}
+
+.animate-pc-bg-pan {
+  animation: personalCareBgPan 14s ease-in-out infinite;
+}
+
+.animate-pc-word-drift {
+  animation: personalCareWordDrift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-left,
+  .animate-float-right,
+  .animate-float-focal,
+  .animate-orbit-slow,
+  .animate-placeholder-word,
+  .animate-hero-swap,
+  .animate-hero-kenburns,
+  .animate-hero-aurora,
+  .animate-hair-camera,
+  .animate-hair-sheen,
+  .animate-shampoo-ticker,
+  .animate-testimonial-marquee,
+  .animate-seal-spin,
+  .animate-pc-float,
+  .animate-pc-sheen,
+  .animate-pc-bg-pan,
+  .animate-pc-word-drift {
+    animation: none;
+  }
+  .animate-editorial-line-1,
+  .animate-editorial-line-2,
+  .animate-editorial-line-3,
+  .animate-hero-rise-1,
+  .animate-hero-rise-2,
+  .animate-hero-rise-3,
+  .animate-hero-rise-4 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
