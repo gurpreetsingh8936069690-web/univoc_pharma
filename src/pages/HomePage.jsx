@@ -249,34 +249,34 @@ export function HomePage() {
       {/* =====================================================================
           SECTION 2: BRAND STORY SPLIT (Crisp White + Tilted Accent Card)
          ===================================================================== */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealBlock className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Vertical Ice-Blue Block */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden bg-[#DCECF9] p-6 sm:p-8">
+      <section className="bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <RevealBlock className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Compact Ice-Blue Picture Card */}
+            <div className="lg:col-span-4">
+              <div className="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl bg-[#DCECF9] p-3 sm:max-w-[320px] sm:p-4 lg:max-w-none">
                 <Link
                   to="/products/brightening-gel-moisturizer"
-                  className="block overflow-hidden bg-white shadow-sm"
+                  className="block overflow-hidden rounded-xl bg-[#0B5FC0] shadow-[0_16px_35px_-20px_rgba(18,63,145,0.6)]"
                 >
                   <img
                     src="/images/products/gel-moisturizer-jar.jpg"
                     alt="Univoc Pharma Brightening Gel Moisturizer jar"
-                    className="aspect-[4/5] w-full bg-white object-contain p-4 transition-transform duration-500 hover:scale-[1.03]"
+                    className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </Link>
               </div>
             </div>
 
-            {/* Right Story Column + Tilted Card */}
-            <div className="lg:col-span-7 space-y-6">
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] text-[#172B4D]">
+            {/* Right Story Column */}
+            <div className="space-y-4 lg:col-span-8">
+              <h2 className="font-editorial text-2xl sm:text-3xl lg:text-4xl leading-[1.12] text-[#172B4D]">
                 Our products are <br className="hidden sm:inline" />
                 cleanly formulated &amp;{" "}
                 <span className="text-[#087CC5]">dependable</span>
               </h2>
 
-              <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#64748B]">
+              <p className="max-w-lg text-sm leading-relaxed text-[#64748B]">
                 Discover Univoc Pharma essentials across herbal wellness juices,
                 daily facial care powered by Rice Water and Niacinamide,
                 nourishing hair care, and luxury bathing bars—all presented with
@@ -286,7 +286,7 @@ export function HomePage() {
               <div>
                 <Link
                   to="/shop"
-                  className="inline-flex items-center gap-2 border border-[#172B4D] bg-white px-6 py-2.5 text-xs sm:text-sm font-medium text-[#172B4D] transition-all duration-200 hover:bg-[#123F91] hover:border-[#123F91] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#172B4D] bg-white px-5 py-2 text-xs sm:text-sm font-medium text-[#172B4D] transition-all duration-200 hover:bg-[#123F91] hover:border-[#123F91] hover:text-white"
                 >
                   Learn More
                 </Link>
